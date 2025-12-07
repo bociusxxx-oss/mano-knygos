@@ -1,0 +1,36 @@
+const products = [
+  { id: 1, title: "Lietuvių kalbos paslaptys", author: "Jonas Petrauskas", price: 9.99, cover: "https://via.placeholder.com/600x800/1a5d1a/ffffff?text=1" },
+  { id: 2, title: "Vilniaus gatvėmis", author: "Ona Baltušytė", price: 7.99, cover: "https://via.placeholder.com/600x800/2a6d2a/ffffff?text=2" },
+  { id: 3, title: "Lietuviškos pasakos vaikams", author: "Vaikų literatūra", price: 5.99, cover: "https://via.placeholder.com/600x800/3a8d3a/ffffff?text=3" },
+  { id: 4, title: "Tarp dviejų pasaulių", author: "Laura Sintija Černiauskaitė", price: 11.99, cover: "https://via.placeholder.com/600x800/4a9d4a/ffffff?text=4" },
+  { id: 5, title: "100 lietuviškų receptų", author: "Močiutės virtuvė", price: 12.99, cover: "https://via.placeholder.com/600x800/5aad5a/ffffff?text=5" },
+  { id: 6, title: "Laisvės kaina", author: "Istorikas", price: 10.99, cover: "https://via.placeholder.com/600x800/6abd6a/ffffff?text=6" }
+];
+
+let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+const productsContainer = document.getElementById('products');
+products.forEach(product => {
+  const card = document.createElement('div');
+  card.classList.add('card');
+  card.innerHTML = `
+    <img src="${product.cover}" alt="${product.title}">
+    <div class="card-body">
+      <h3>${product.title}</h3>
+      <p>${product.author}</p>
+      <div class="price">€${product.price}</div>
+      <button class="btn" onclick="addToCart(${product.id})">Pirkti dabar</button>
+    </div>
+  `;
+  productsContainer.appendChild(card);
+});
+
+function addToCart(id) {
+  const product = products.find(p => p.id === id);
+  cart.push(product);
+  localStorage.setItem('cart', JSON.stringify(cart));
+  document.getElementById('cart-count').textContent = cart.length;
+  alert(product.title + " pridėta į krepšelį!");
+}
+
+document.getElementById('cart-count').textContent = cart.length;

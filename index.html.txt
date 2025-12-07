@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lietuviškos Skaitmeninės Knygos</title>
+  <meta name="description" content="Elektroninės lietuviškos knygos – momentinis atsisiuntimas po apmokėjimo"/>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <h1>Lietuviškos Skaitmeninės Knygos</h1>
+      <div class="cart-icon">🛒 <span id="cart-count">0</span></div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h2>Skaityk lietuviškai – kada nori ir kur nori</h2>
+      <p>PDF + EPUB · Momentinis atsisiuntimas po apmokėjimo</p>
+    </div>
+  </section>
+
+  <section class="products container" id="products"></section>
+
+  <footer>
+    <div class="container">
+      <p>© 2025 Lietuviškos Skaitmeninės Knygos</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
